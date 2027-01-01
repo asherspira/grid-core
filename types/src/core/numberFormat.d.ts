@@ -4,13 +4,13 @@
  * @param {number} n
  * @returns {number}
  */
-export declare function cleanFloat(n: number): number;
+export function cleanFloat(n: number): number;
 /**
  * Computes decimal precision needed to represent `step` cleanly (supports scientific notation like `1e-4`).
  * @param {number} step
  * @returns {number}
  */
-export declare function stepPrecision(step: number): number;
+export function stepPrecision(step: number): number;
 /**
  * Snaps `value` to the nearest multiple of `step` from `base`, avoiding floating-point drift.
  * @param {number} value
@@ -18,7 +18,7 @@ export declare function stepPrecision(step: number): number;
  * @param {number} [base=0]
  * @returns {number}
  */
-export declare function snapToStep(value: number, step: number, base?: number): number;
+export function snapToStep(value: number, step: number, base?: number): number;
 /**
  * Formats a number cleanly for display without `-0` or float-drift tails.
  * When `decimals` is provided, uses fixed decimal places for crisp tabular alignment.
@@ -26,4 +26,4 @@ export declare function snapToStep(value: number, step: number, base?: number): 
  * @param {number} [decimals]
  * @returns {string}
  */
-export declare function formatCleanNumber(n: number, decimals?: number): string;
+export function formatCleanNumber(n: number, decimals?: number): string;

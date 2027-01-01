@@ -1,12 +1,19 @@
-export type ColumnDef = import('../core/registry.js').ColumnDef;
-export type CellContext = import('../core/registry.js').CellContext;
-export type CellType = import('../core/registry.js').CellType;
-export type ChangeEvent = import('../core/registry.js').ChangeEvent;
-export type ChangeItem = import('../core/registry.js').ChangeItem;
-export type ColorValue = import('../core/registry.js').ColorValue;
-export type TypeRegistry = import('../core/registry.js').TypeRegistry;
-export type PopoverHandle = import('./popover.js').PopoverHandle;
-export type MatrixEditorHandle = import('./matrixEditorDom.js').MatrixEditorHandle;
+/**
+ * Creates a standalone, zero-dependency DOM data grid inside `container`.
+ * @param {HTMLElement} container
+ * @param {GridConfig} config
+ * @returns {GridInstance}
+ */
+export function createGrid(container: HTMLElement, config: GridConfig): GridInstance;
+export type ColumnDef = import("../core/registry.js").ColumnDef;
+export type CellContext = import("../core/registry.js").CellContext;
+export type CellType = import("../core/registry.js").CellType;
+export type ChangeEvent = import("../core/registry.js").ChangeEvent;
+export type ChangeItem = import("../core/registry.js").ChangeItem;
+export type ColorValue = import("../core/registry.js").ColorValue;
+export type TypeRegistry = import("../core/registry.js").TypeRegistry;
+export type PopoverHandle = import("./popover.js").PopoverHandle;
+export type MatrixEditorHandle = import("./matrixEditorDom.js").MatrixEditorHandle;
 export type CellPatch = {
     rowKey: string;
     columnKey: string;
@@ -77,10 +84,3 @@ export type GridInstance = {
     };
     destroy: () => void;
 };
-/**
- * Creates a standalone, zero-dependency DOM data grid inside `container`.
- * @param {HTMLElement} container
- * @param {GridConfig} config
- * @returns {GridInstance}
- */
-export declare function createGrid(container: HTMLElement, config: GridConfig): GridInstance;

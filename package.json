@@ -35,6 +35,7 @@
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/core/**' --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 test/core.test.mjs",
     "types:emit": "tsc -p tsconfig.types.json",
     "types:check": "node scripts/check-types.mjs",
+    "check:types": "npm run types:check",
     "sync:vendor": "node scripts/sync-vendor.mjs"
   },
   "dependencies": {},

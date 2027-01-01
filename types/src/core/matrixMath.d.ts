@@ -1,11 +1,3 @@
-import { MIXED } from './symbols.js';
-export type MatrixCellValue = number | string | typeof MIXED;
-export type MatrixData = MatrixCellValue[][];
-export type RowToken = {
-    text: string;
-    colStart: number;
-    colEnd: number;
-};
 /**
  * @typedef {number | string | typeof MIXED} MatrixCellValue
  * @typedef {MatrixCellValue[][]} MatrixData
@@ -17,34 +9,34 @@ export type RowToken = {
  * @param {string} raw
  * @returns {string}
  */
-export declare function normalizeMatrixTextInput(raw: string): string;
+export function normalizeMatrixTextInput(raw: string): string;
 /**
  * Splits a single matrix row string into cell tokens while tracking parenthesis,
  * bracket, and brace depth so expressions such as `max(1, 2)` stay intact.
  * @param {string} line
  * @returns {RowToken[]}
  */
-export declare function splitMatrixRowTokens(line: string): RowToken[];
+export function splitMatrixRowTokens(line: string): RowToken[];
 /**
  * Extracts logical matrix row lines from plain text, TSV/CSV, nested brackets,
  * MATLAB semicolons, or LaTeX `\begin{bmatrix}...\end{bmatrix}`.
  * @param {string} raw
  * @returns {string[]}
  */
-export declare function extractMatrixLines(raw: string): string[];
+export function extractMatrixLines(raw: string): string[];
 /**
  * Parses an unconstrained block of rows/columns into raw string tokens.
  * @param {string} raw
  * @returns {string[][]}
  */
-export declare function parseMatrixBlockTokens(raw: string): string[][];
+export function parseMatrixBlockTokens(raw: string): string[][];
 /**
  * Formats a matrix as a right-aligned text block (or compact nested bracket string).
  * @param {MatrixData} matrix
  * @param {{ compact?: boolean, decimals?: number }} [options]
  * @returns {string}
  */
-export declare function formatMatrixTextBlock(matrix: MatrixData, options?: {
+export function formatMatrixTextBlock(matrix: MatrixData, options?: {
     compact?: boolean;
     decimals?: number;
 }): string;
@@ -58,8 +50,8 @@ export declare function formatMatrixTextBlock(matrix: MatrixData, options?: {
  * @param {{ mode?: 'numeric' | 'expression' }} [options]
  * @returns {{ ok: boolean, value?: MatrixData, appliedCount: number, error?: string }}
  */
-export declare function applyClippedMatrixPaste(target: MatrixData, pastedTokens: string[][], startRow: number, startCol: number, options?: {
-    mode?: 'numeric' | 'expression';
+export function applyClippedMatrixPaste(target: MatrixData, pastedTokens: string[][], startRow: number, startCol: number, options?: {
+    mode?: "numeric" | "expression";
 }): {
     ok: boolean;
     value?: MatrixData;
@@ -73,7 +65,7 @@ export declare function applyClippedMatrixPaste(target: MatrixData, pastedTokens
  * @param {'numeric' | 'expression'} [mode='numeric']
  * @returns {(number | string)[][]}
  */
-export declare function createIdentityMatrix(rows: number, cols: number, mode?: 'numeric' | 'expression'): (number | string)[][];
+export function createIdentityMatrix(rows: number, cols: number, mode?: "numeric" | "expression"): (number | string)[][];
 /**
  * Creates an `rows × cols` zero matrix.
  * @param {number} rows
@@ -81,47 +73,55 @@ export declare function createIdentityMatrix(rows: number, cols: number, mode?: 
  * @param {'numeric' | 'expression'} [mode='numeric']
  * @returns {(number | string)[][]}
  */
-export declare function createZeroMatrix(rows: number, cols: number, mode?: 'numeric' | 'expression'): (number | string)[][];
+export function createZeroMatrix(rows: number, cols: number, mode?: "numeric" | "expression"): (number | string)[][];
 /**
  * Transposes a 2D matrix.
  * @param {MatrixData} matrix
  * @returns {MatrixData}
  */
-export declare function transposeMatrix(matrix: MatrixData): MatrixData;
+export function transposeMatrix(matrix: MatrixData): MatrixData;
 /**
  * Negates every cell of a numeric or expression matrix.
  * @param {MatrixData} matrix
  * @returns {MatrixData}
  */
-export declare function negateMatrix(matrix: MatrixData): MatrixData;
+export function negateMatrix(matrix: MatrixData): MatrixData;
 /**
  * Converts a purely numeric matrix to `number[][]`, or `null` if symbolic/mixed.
  * @param {MatrixData} matrix
  * @returns {number[][] | null}
  */
-export declare function toNumericMatrix(matrix: MatrixData): number[][] | null;
+export function toNumericMatrix(matrix: MatrixData): number[][] | null;
 /**
  * Computes the determinant of a square numeric matrix.
  * @param {MatrixData} matrix
  * @returns {number | null}
  */
-export declare function computeDeterminant(matrix: MatrixData): number | null;
+export function computeDeterminant(matrix: MatrixData): number | null;
 /**
  * Computes the trace of a square numeric matrix.
  * @param {MatrixData} matrix
  * @returns {number | null}
  */
-export declare function computeTrace(matrix: MatrixData): number | null;
+export function computeTrace(matrix: MatrixData): number | null;
 /**
  * Inverts a purely numeric square matrix via Gauss-Jordan elimination.
  * @param {MatrixData} matrix
  * @param {'numeric' | 'expression'} [mode='numeric']
  * @returns {{ ok: true, value: (number | string)[][] } | { ok: false, error: string }}
  */
-export declare function invertMatrix(matrix: MatrixData, mode?: 'numeric' | 'expression'): {
+export function invertMatrix(matrix: MatrixData, mode?: "numeric" | "expression"): {
     ok: true;
     value: (number | string)[][];
 } | {
     ok: false;
     error: string;
 };
+export type MatrixCellValue = number | string | typeof MIXED;
+export type MatrixData = MatrixCellValue[][];
+export type RowToken = {
+    text: string;
+    colStart: number;
+    colEnd: number;
+};
+import { MIXED } from './symbols.js';

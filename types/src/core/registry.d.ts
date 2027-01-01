@@ -1,3 +1,20 @@
+/**
+ * Creates a mutable CellType registry supporting `register`, `get`, `has`, `list`, and `extend`.
+ * @param {CellType[]} [builtins=[]]
+ * @returns {TypeRegistry}
+ */
+export function createTypeRegistry(builtins?: CellType[]): TypeRegistry;
+/**
+ * Resolves the effective CellType and merged options for a cell (column-typed OR per-row property grid).
+ * @param {ColumnDef} column
+ * @param {Record<string, any> | undefined} row
+ * @param {TypeRegistry} registry
+ * @returns {{ type: CellType, options: Record<string, any> }}
+ */
+export function resolveCellSchema(column: ColumnDef, row: Record<string, any> | undefined, registry: TypeRegistry): {
+    type: CellType;
+    options: Record<string, any>;
+};
 export type ParseResult = {
     ok: boolean;
     value?: any;
@@ -21,18 +38,18 @@ export type CellContext = {
     onAction?: (ctx: CellContext) => void;
 };
 export type ColorValue = {
-    kind: 'slot';
-    side: 'fg' | 'bg';
+    kind: "slot";
+    side: "fg" | "bg";
     id: string;
 } | {
-    kind: 'rgba';
+    kind: "rgba";
     r: number;
     g: number;
     b: number;
     a: number | symbol;
 };
 export type CellEditorSpec = {
-    kind: 'inline' | 'popover' | 'nested' | 'none';
+    kind: "inline" | "popover" | "nested" | "none";
     open?: (td: HTMLElement, value: any, ctx: CellContext, done: (result: {
         committed: boolean;
         value?: any;
@@ -57,7 +74,7 @@ export type CellType = {
         metaKey?: boolean;
         shiftKey?: boolean;
         altKey?: boolean;
-    }, value: any, ctx: CellContext) => 'edit' | 'toggle' | 'open' | 'commit' | 'cancel' | 'action' | 'expand' | null;
+    }, value: any, ctx: CellContext) => "edit" | "toggle" | "open" | "commit" | "cancel" | "action" | "expand" | null;
     a11y: (value: any, ctx: CellContext) => A11yDescriptor;
 };
 export type ColumnDef = {
@@ -68,7 +85,7 @@ export type ColumnDef = {
     width?: number;
     minWidth?: number;
     hidden?: boolean;
-    align?: 'left' | 'center' | 'right';
+    align?: "left" | "center" | "right";
     nullable?: boolean;
     readonly?: boolean;
     className?: string;
@@ -87,7 +104,7 @@ export type ColumnDef = {
         close: () => void;
     }) => {
         element: HTMLElement;
-        presentation?: 'popover' | 'modal';
+        presentation?: "popover" | "modal";
         destroy?: () => void;
     } | void;
 };
@@ -106,9 +123,9 @@ export type ChangeItem = {
     serialized: any;
 };
 export type ChangeEvent = {
-    phase: 'preview' | 'commit' | 'cancel';
+    phase: "preview" | "commit" | "cancel";
     transactionId: string;
-    source: 'edit' | 'scrub' | 'paste' | 'op' | 'reorder' | 'toggle' | 'picker';
+    source: "edit" | "scrub" | "paste" | "op" | "reorder" | "toggle" | "picker";
     changes: ChangeItem[];
 };
 export type TypeRegistry = {
@@ -120,21 +137,4 @@ export type TypeRegistry = {
         name: string;
         [key: string]: any;
     }) => CellType;
-};
-/**
- * Creates a mutable CellType registry supporting `register`, `get`, `has`, `list`, and `extend`.
- * @param {CellType[]} [builtins=[]]
- * @returns {TypeRegistry}
- */
-export declare function createTypeRegistry(builtins?: CellType[]): TypeRegistry;
-/**
- * Resolves the effective CellType and merged options for a cell (column-typed OR per-row property grid).
- * @param {ColumnDef} column
- * @param {Record<string, any> | undefined} row
- * @param {TypeRegistry} registry
- * @returns {{ type: CellType, options: Record<string, any> }}
- */
-export declare function resolveCellSchema(column: ColumnDef, row: Record<string, any> | undefined, registry: TypeRegistry): {
-    type: CellType;
-    options: Record<string, any>;
 };

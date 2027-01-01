@@ -1,8 +1,3 @@
-export type CellType = import('./registry.js').CellType;
-export type CellContext = import('./registry.js').CellContext;
-export type ColorValue = import('./registry.js').ColorValue;
-export type ParseResult = import('./registry.js').ParseResult;
-export type TypeRegistry = import('./registry.js').TypeRegistry;
 /**
  * @typedef {import('./registry.js').CellType} CellType
  * @typedef {import('./registry.js').CellContext} CellContext
@@ -15,7 +10,7 @@ export type TypeRegistry = import('./registry.js').TypeRegistry;
  * @param {{ key: string, ctrlKey?: boolean, metaKey?: boolean, altKey?: boolean }} ev
  * @returns {boolean}
  */
-export declare function isPrintableKey(ev: {
+export function isPrintableKey(ev: {
     key: string;
     ctrlKey?: boolean;
     metaKey?: boolean;
@@ -27,7 +22,7 @@ export declare function isPrintableKey(ev: {
  * @param {any} b
  * @returns {boolean}
  */
-export declare function safeEquals(a: any, b: any): boolean;
+export function safeEquals(a: any, b: any): boolean;
 /**
  * Safe serializer wrapper: `serialize` NEVER emits `MIXED` (returns `undefined` instead).
  * @param {CellType} typeDef
@@ -35,7 +30,7 @@ export declare function safeEquals(a: any, b: any): boolean;
  * @param {CellContext} [ctx]
  * @returns {any}
  */
-export declare function safeSerializeValue(typeDef: CellType, value: any, ctx?: CellContext): any;
+export function safeSerializeValue(typeDef: CellType, value: any, ctx?: CellContext): any;
 /**
  * Formats a value using grid-level `MIXED` / `null` interception first.
  * @param {CellType} typeDef
@@ -43,58 +38,63 @@ export declare function safeSerializeValue(typeDef: CellType, value: any, ctx?: 
  * @param {CellContext} ctx
  * @returns {string}
  */
-export declare function formatCellValue(typeDef: CellType, value: any, ctx: CellContext): string;
-/** @type {CellType} */
-export declare const textType: CellType;
-/** @type {CellType} */
-export declare const numberType: CellType;
-/** @type {CellType} */
-export declare const booleanType: CellType;
+export function formatCellValue(typeDef: CellType, value: any, ctx: CellContext): string;
 /**
  * Normalizes enum choice definitions.
  * @param {CellContext} ctx
  * @returns {Array<{ value: string | number, label: string, icon?: string, disabled?: boolean }>}
  */
-export declare function getEnumChoices(ctx: CellContext): Array<{
+export function getEnumChoices(ctx: CellContext): Array<{
     value: string | number;
     label: string;
     icon?: string;
     disabled?: boolean;
 }>;
-/** @type {CellType} */
-export declare const enumType: CellType;
 /**
  * Formats an RGBA or palette-slot color value.
  * @param {ColorValue} color
  * @returns {string}
  */
-export declare function formatColorValue(color: ColorValue): string;
+export function formatColorValue(color: ColorValue): string;
 /**
  * Parses hex, `slot:fg:id` / `fg:id`, or structured color object.
  * @param {any} raw
  * @returns {ParseResult}
  */
-export declare function parseColorInput(raw: any): ParseResult;
-/** @type {CellType} */
-export declare const colorType: CellType;
-/** @type {CellType} */
-export declare const thumbnailType: CellType;
-/** @type {CellType} */
-export declare const actionType: CellType;
-/** @type {CellType} */
-export declare const expandType: CellType;
-/** @type {CellType} */
-export declare const matrixType: CellType;
-/** @type {CellType} */
-export declare const vectorType: CellType;
-/** @type {CellType} */
-export declare const pickerType: CellType;
-/** @type {CellType} */
-export declare const readonlyType: CellType;
-/** @type {CellType[]} */
-export declare const BUILTIN_CELL_TYPES: CellType[];
+export function parseColorInput(raw: any): ParseResult;
 /**
  * Creates a fresh TypeRegistry pre-populated with all 12 v1 built-in types.
  * @returns {TypeRegistry}
  */
-export declare function createDefaultRegistry(): TypeRegistry;
+export function createDefaultRegistry(): TypeRegistry;
+/** @type {CellType} */
+export const textType: CellType;
+/** @type {CellType} */
+export const numberType: CellType;
+/** @type {CellType} */
+export const booleanType: CellType;
+/** @type {CellType} */
+export const enumType: CellType;
+/** @type {CellType} */
+export const colorType: CellType;
+/** @type {CellType} */
+export const thumbnailType: CellType;
+/** @type {CellType} */
+export const actionType: CellType;
+/** @type {CellType} */
+export const expandType: CellType;
+/** @type {CellType} */
+export const matrixType: CellType;
+/** @type {CellType} */
+export const vectorType: CellType;
+/** @type {CellType} */
+export const pickerType: CellType;
+/** @type {CellType} */
+export const readonlyType: CellType;
+/** @type {CellType[]} */
+export const BUILTIN_CELL_TYPES: CellType[];
+export type CellType = import("./registry.js").CellType;
+export type CellContext = import("./registry.js").CellContext;
+export type ColorValue = import("./registry.js").ColorValue;
+export type ParseResult = import("./registry.js").ParseResult;
+export type TypeRegistry = import("./registry.js").TypeRegistry;

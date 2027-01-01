@@ -1,7 +1,3 @@
-export type GridNavigationState = import('./navigation.js').GridNavigationState;
-export type ColumnDef = import('./registry.js').ColumnDef;
-export type TypeRegistry = import('./registry.js').TypeRegistry;
-export type ChangeItem = import('./registry.js').ChangeItem;
 /**
  * Serializes ONLY the currently selected cell or rectangular range as TSV.
  * @param {{
@@ -14,7 +10,7 @@ export type ChangeItem = import('./registry.js').ChangeItem;
  * }} args
  * @returns {string}
  */
-export declare function serializeSelectionToTsv(args: {
+export function serializeSelectionToTsv(args: {
     rows: readonly Record<string, any>[];
     columns: readonly ColumnDef[];
     navState: GridNavigationState;
@@ -27,7 +23,7 @@ export declare function serializeSelectionToTsv(args: {
  * @param {string} raw
  * @returns {string[][]}
  */
-export declare function parseTsvBlock(raw: string): string[][];
+export function parseTsvBlock(raw: string): string[][];
 /**
  * Plans a clipped multi-cell clipboard paste starting at the active selection.
  * @param {{
@@ -40,7 +36,7 @@ export declare function parseTsvBlock(raw: string): string[][];
  * }} args
  * @returns {{ ok: boolean, changes: ChangeItem[], errors: Array<{ row: number, col: number, error: string }> }}
  */
-export declare function planGridPaste(args: {
+export function planGridPaste(args: {
     rawText: string;
     rows: readonly Record<string, any>[];
     columns: readonly ColumnDef[];
@@ -56,3 +52,7 @@ export declare function planGridPaste(args: {
         error: string;
     }>;
 };
+export type GridNavigationState = import("./navigation.js").GridNavigationState;
+export type ColumnDef = import("./registry.js").ColumnDef;
+export type TypeRegistry = import("./registry.js").TypeRegistry;
+export type ChangeItem = import("./registry.js").ChangeItem;
